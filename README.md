@@ -105,6 +105,11 @@ classDiagram
 - A passed course cannot be retaken, and a graded course cannot be dropped.
 - Only the course instructor can submit a grade.
 
+## Test Cases
+
+Test cases TC01-TC14 for the `Student` class are documented in [TEST_CASES.md](TEST_CASES.md)
+and automated in [tests/test_student_cases.py](tests/test_student_cases.py).
+
 ## Run
 
 Requires Python 3.9 or newer. No external packages are needed.
