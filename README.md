@@ -105,6 +105,49 @@ classDiagram
 - A passed course cannot be retaken, and a graded course cannot be dropped.
 - Only the course instructor can submit a grade.
 
+## Student API (HTTP)
+
+A simple REST-style API for the `Student` class, built with Python's standard library
+(`http.server`), so no packages need to be installed. Data is kept in memory. The server
+starts with three sample courses: AII101, AII102 (requires AII101) and AII003.
+
+| Method | Path | Description | Success |
+| --- | --- | --- | --- |
+| GET | `/` | List all endpoints | 200 |
+| GET | `/courses` | List courses | 200 |
+| POST | `/courses` | Create a course | 201 |
+| GET | `/students` | List students | 200 |
+| POST | `/students` | Create a student | 201 |
+| GET | `/students/{number}` | Get one student with GPA | 200 |
+| PUT | `/students/{number}` | Update name and/or email | 200 |
+| DELETE | `/students/{number}` | Delete a student | 204 |
+| POST | `/students/{number}/enrollments` | Enroll in a course | 201 |
+| DELETE | `/students/{number}/enrollments/{code}?semester=...` | Drop a course | 204 |
+| PUT | `/students/{number}/enrollments/{code}/grade` | Assign a grade | 200 |
+| GET | `/students/{number}/transcript` | Transcript as plain text | 200 |
+
+Errors return JSON such as `{"error": "AII102 requires: AII101"}` with status 400 (invalid
+input or broken rule), 404 (not found), 405 (wrong method) or 409 (already exists).
+
+Run the server in one terminal and the sample client in another:
+
+```bash
+python server.py
+python client.py
+```
+
+Example requests with curl:
+
+```bash
+curl http://127.0.0.1:8000/courses
+curl -X POST http://127.0.0.1:8000/students -H "Content-Type: application/json" -d '{"student_number": "1001", "name": "Ada", "email": "ada@example.com"}'
+curl -X POST http://127.0.0.1:8000/students/1001/enrollments -H "Content-Type: application/json" -d '{"course": "AII101", "semester": "2026-2027 Fall"}'
+curl -X PUT http://127.0.0.1:8000/students/1001/enrollments/AII101/grade -H "Content-Type: application/json" -d '{"semester": "2026-2027 Fall", "grade": "BA"}'
+curl http://127.0.0.1:8000/students/1001
+```
+
+The API is tested in [tests/test_api.py](tests/test_api.py).
+
 ## Test Cases
 
 Test cases TC01-TC14 for the `Student` class are documented in [TEST_CASES.md](TEST_CASES.md)

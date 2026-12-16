@@ -1,6 +1,7 @@
 """Person: abstract base class in the class diagram."""
 
 from abc import ABC, abstractmethod
+from typing import Optional
 
 
 class Person(ABC):
@@ -27,6 +28,16 @@ class Person(ABC):
     @property
     def email(self) -> str:
         return self._email
+
+    def update_contact(self, name: Optional[str] = None, email: Optional[str] = None) -> None:
+        if name is not None and not name.strip():
+            raise ValueError("name cannot be empty")
+        if email is not None and "@" not in email:
+            raise ValueError("email is not valid")
+        if name is not None:
+            self._name = name
+        if email is not None:
+            self._email = email
 
     @abstractmethod
     def get_role(self) -> str:
