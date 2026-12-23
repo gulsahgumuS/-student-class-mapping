@@ -148,6 +148,24 @@ curl http://127.0.0.1:8000/students/1001
 
 The API is tested in [tests/test_api.py](tests/test_api.py).
 
+## Student GUI (Tkinter)
+
+A simple desktop interface for the class diagram, built with Python's built-in `tkinter`
+library. It uses the same `StudentService` as the API, so all business rules stay the same.
+
+```bash
+python gui.py
+```
+
+- **Dashboard:** summary cards, a searchable student list with GPA, credits and status, and the
+  selected student's profile with enroll, grade, drop and transcript actions.
+- **Courses:** list courses with prerequisites and enrolled counts, and add new courses.
+- **Transcript:** the selected student's full transcript.
+- **Usability:** dropdowns prevent typing mistakes, enrollment status is color-coded, the status
+  bar confirms each action or shows the error, and deleting a student asks for confirmation.
+
+The GUI is tested in [tests/test_gui.py](tests/test_gui.py).
+
 ## Test Cases
 
 Test cases TC01-TC14 for the `Student` class are documented in [TEST_CASES.md](TEST_CASES.md)
