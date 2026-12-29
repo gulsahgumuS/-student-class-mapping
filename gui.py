@@ -876,16 +876,28 @@ class StudentApp:
             var.set("")
 
 
+CURRENT_COURSES = [("AII409", "Object-Oriented Programming II"), ("AII415", "Decision Making"),
+                   ("AII463", "Image Processing"), ("COM490", "Engineering Design I"),
+                   ("ENG202+THM202", "Akademik Yazma Becerileri")]
+
+
 def add_sample_data(service: StudentService) -> None:
     fall, spring = SEMESTERS[0], SEMESTERS[1]
-    for number, name, email in [("20230001", "Ayşe Yılmaz", "ayse@example.com"),
-                                ("20230002", "Mehmet Demir", "mehmet@example.com"),
-                                ("20230003", "Elif Kaya", "elif@example.com")]:
+    for code, title in CURRENT_COURSES:
+        service.create_course({"code": code, "title": title})
+    for number, name, email in [("20221903", "Gülşah Gümüş", "student@example.com"),
+                                ("20230417", "Chinedu Okafor", "chinedu@example.com"),
+                                ("20230582", "Tendai Moyo", "tendai@example.com"),
+                                ("20230761", "Omar Haddad", "omar@example.com"),
+                                ("20240136", "Ayesha Malik", "ayesha@example.com")]:
         service.create_student({"student_number": number, "name": name, "email": email})
+    for code in ["AII003"] + [code for code, _ in CURRENT_COURSES]:
+        service.enroll("20221903", {"course": code, "semester": fall})
     for number, code, semester, grade in [
-        ("20230001", "AII101", fall, "BA"), ("20230001", "AII102", spring, "AA"),
-        ("20230001", "AII003", spring, None), ("20230002", "AII101", fall, "FF"),
-        ("20230002", "AII003", fall, "CB"), ("20230003", "AII101", fall, None)]:
+        ("20230417", "AII101", fall, "BA"), ("20230417", "AII102", spring, "AA"),
+        ("20230417", "AII003", spring, None), ("20230582", "AII101", fall, "FF"),
+        ("20230582", "AII003", fall, "CB"), ("20230761", "AII101", fall, "BB"),
+        ("20230761", "AII003", fall, "AA"), ("20240136", "AII101", fall, None)]:
         service.enroll(number, {"course": code, "semester": semester})
         if grade:
             service.assign_grade(number, code, {"semester": semester, "grade": grade})
